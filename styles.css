@@ -1,0 +1,286 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:#020617;
+}
+
+/* FONDO */
+
+.background{
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 20% 20%, #ec4899 0%, transparent 30%),
+    radial-gradient(circle at 80% 80%, #06b6d4 0%, transparent 30%),
+    radial-gradient(circle at center, #312e81 0%, transparent 45%),
+    #020617;
+
+    animation:bgMove 10s infinite alternate ease-in-out;
+}
+
+@keyframes bgMove{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.1);
+    }
+}
+
+/* PARTICULAS */
+
+.particles span{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:white;
+    border-radius:50%;
+    opacity:.4;
+    animation:float 15s linear infinite;
+}
+
+.particles span:nth-child(1){
+    left:10%;
+    animation-duration:12s;
+}
+
+.particles span:nth-child(2){
+    left:30%;
+    animation-duration:15s;
+}
+
+.particles span:nth-child(3){
+    left:50%;
+    animation-duration:18s;
+}
+
+.particles span:nth-child(4){
+    left:70%;
+    animation-duration:14s;
+}
+
+.particles span:nth-child(5){
+    left:90%;
+    animation-duration:20s;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+/* CARD */
+
+.card{
+    position:relative;
+
+    width:350px;
+    max-width:90vw;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    transform-style:preserve-3d;
+
+    box-shadow:
+    0 0 25px rgba(236,72,153,.25),
+    0 0 60px rgba(6,182,212,.15);
+
+    transition:all .2s ease;
+
+    z-index:5;
+}
+
+/* BRILLO EXTERIOR */
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+
+    background:linear-gradient(
+    135deg,
+    #ec4899,
+    #8b5cf6,
+    #06b6d4
+    );
+
+    z-index:-1;
+
+    filter:blur(20px);
+
+    opacity:.4;
+}
+
+/* REFLEJO */
+
+.card__shine{
+    position:absolute;
+    top:-200%;
+    left:-100%;
+    width:60%;
+    height:400%;
+
+    background:rgba(255,255,255,.12);
+
+    transform:rotate(25deg);
+
+    animation:shine 6s infinite;
+}
+
+@keyframes shine{
+    100%{
+        left:180%;
+    }
+}
+
+/* IMAGEN */
+
+.card__image-container{
+    overflow:hidden;
+}
+
+.card__image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+/* CONTENIDO */
+
+.card__content{
+    padding:20px;
+}
+
+.card__badge{
+    display:inline-block;
+
+    padding:8px 14px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:.75rem;
+
+    margin-bottom:15px;
+}
+
+.card__title{
+    font-size:1.8rem;
+    font-weight:800;
+
+    margin-bottom:10px;
+
+    background:linear-gradient(
+        90deg,
+        #ec4899,
+        #06b6d4
+    );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.card__description{
+    color:#dbeafe;
+    line-height:1.6;
+    margin-bottom:20px;
+    font-size:.95rem;
+}
+
+/* STATS */
+
+.card__stats{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.card__stat{
+    text-align:center;
+}
+
+.card__stat h3{
+    color:white;
+}
+
+.card__stat span{
+    color:#94a3b8;
+    font-size:.8rem;
+}
+
+/* BOTONES */
+
+.card__actions{
+    display:flex;
+    gap:10px;
+}
+
+.card__button{
+    flex:1;
+
+    border:none;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.card__button--primary{
+    background:linear-gradient(
+        135deg,
+        #ec4899,
+        #db2777
+    );
+
+    color:white;
+
+    box-shadow:0 0 20px rgba(236,72,153,.4);
+}
+
+.card__button--primary:hover{
+    box-shadow:0 0 30px rgba(236,72,153,.7);
+}
+
+.card__button--secondary{
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.card__button--secondary:hover{
+    background:rgba(255,255,255,.15);
+}
